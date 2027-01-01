@@ -1,17 +1,15 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import HelloWorld from '../views/HelloWorld.vue'
-import Reading from '../views/Reading.vue'
-import Archive from '../views/Archive.vue'
-import Favorite from '../views/Favorite.vue'
+import NovelListView from '../views/NovelList.vue'
 
 
 //import OdaiPage from '../views/GrammarPage.vue'
 
 const routes = [
-  { path: '/', component: Reading },
-  { path: '/archived', component: Archive },
-  { path: '/favorites', component: Favorite },
+  { path: '/', component: NovelListView, props: { mode: 'reading' } },
+  { path: '/archived', component: NovelListView, props: { mode: 'archived' } },
+  { path: '/favorites', component: NovelListView, props: { mode: 'favorites' } },
   { path: '/hello', component: HelloWorld },
 ]
 
