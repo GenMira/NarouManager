@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Local mock data
+src/mocks/*.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

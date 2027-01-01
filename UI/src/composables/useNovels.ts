@@ -1,6 +1,7 @@
 import {ref} from 'vue'
-import {getReadingNovels} from '../api/reading'
-import {postFavoriteNovel} from '../api/favorite'
+import {getReadingNovels,postReadingNovel} from '../api/reading'
+import {putFavoriteNovel} from '../api/favorite'
+import {putArchiveNovel} from '../api/archive'
 import type {novelsResponse,novelResponse} from '../types/novelResponse'
 import type {novel} from '../types/novel'
 
@@ -33,7 +34,7 @@ export function useNovels() {
         error.value = null
 
         try {
-            const response: novelResponse = await postFavoriteNovel({ ncode })
+            const response: novelResponse = await putFavoriteNovel({ ncode })
             items.value = updateNovelInList(items.value, response)
         } catch (err) {
             error.value = (err as Error).message
@@ -42,8 +43,34 @@ export function useNovels() {
         }
     }
 
-    function toggleArchive(ncode: string) {
-        items.value = items.value.filter((item) => item.ncode !== ncode)
+    async function toggleArchive(ncode: string) {
+        if (loading.value) return
+
+        loading.value = true
+        error.value = null
+
+        try {
+            const response: novelResponse = await putArchiveNovel({ ncode })
+            items.value = updateNovelInList(items.value, response)
+        } catch (err) {
+            error.value = (err as Error).message
+        } finally {
+            loading.value = false
+        }
+    }
+
+    async function addNovel(ncode: string) {
+        if (loading.value) return
+        loading.value = true
+        error.value = null
+        try {
+            const created: novelResponse = await postReadingNovel({ ncode })
+            items.value = [...items.value, created]
+        } catch (err) {
+            error.value = (err as Error).message
+        } finally {
+            loading.value = false
+        }
     }
 
     return {
@@ -53,6 +80,7 @@ export function useNovels() {
         fetchNovels,
         toggleFavorite,
         toggleArchive,
+        addNovel
     }
 }
 function updateNovelInList(items: novel[], novel: novel) {

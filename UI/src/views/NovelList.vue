@@ -28,14 +28,15 @@ const filteredItems = computed(() => {
     case 'favorites':
       return items.value.filter((n) => n.isFavorite)
   }
+  return []
 })
 </script>
 
 <template>
-  <div>
+  <div class="novel-page">
     <h1>{{ pageTitle }}</h1>
-    <div v-if="loading">Loading...</div>
-    <div v-if="error" class="error">{{ error }}</div>
+    <div v-if="loading" class="list-status">Loading...</div>
+    <div v-if="error" class="list-status error">{{ error }}</div>
     <div class="novel-list">
       <NovelCard
         v-for="novel in filteredItems"
@@ -47,3 +48,52 @@ const filteredItems = computed(() => {
     </div>
   </div>
 </template>
+
+<style scoped>
+.novel-page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 24px 0;
+}
+
+h1 {
+  margin: 0 0 28px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.novel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-left: 24px;
+}
+
+.list-status {
+  margin: 0 0 16px;
+  color: var(--narou-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.list-status.error {
+  color: #9b3030;
+}
+
+@media (max-width: 599px) {
+  .novel-page {
+    padding: 20px 16px 0;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+    font-size: 18px;
+  }
+
+  .novel-list {
+    gap: 16px;
+    padding-left: 0;
+  }
+}
+</style>
